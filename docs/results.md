@@ -5,8 +5,8 @@ This AI-assisted check used GCC 14.2, CMake 4.5.1, Python 3.12.16, Matplotlib 3.
 | Check | Observed |
 | --- | --- |
 | C++ release-mode tests | 13 passed with checks active in release builds |
-| Browser model tests in Node | 12 passed across the two models |
-| Python unittest | 9 passed, including independent window means for two signals and five window lengths |
+| Browser model tests in Node | 28 passed across drive, PID, vision and arm kinematics |
+| Python unittest | 15 passed, including six vision tests and independent window means for two signals and five window lengths |
 | Cross-language trajectory | Maximum Euclidean discrepancy 6.23 × 10⁻¹⁰ m or less over 101 rows after CSV rounding |
 | Default PID trace | 801 states, 18 force-limited steps, signed end error −0.017678 m |
 | Default step filter | 201 rows, midpoint reached at 5.10 s, full-trace RMSE increased by 0.001915 m |
@@ -15,6 +15,6 @@ The first test design assumed a lower full-step RMSE. That assumption failed. Di
 
 ## Extension · inspection and arm kinematics
 
-The same verification script runs six Python vision tests, eight Node vision tests, model regeneration in check mode and eight Node arm tests. Total across the repository is 56 automated cases, plus the trajectory comparison and regeneration checks.
+The 56 automated cases above include six Python vision tests, eight Node vision tests and eight Node arm tests. The verification script separately compares trajectories and checks that training reproduces the stored model.
 
 The [vision study](../vision/README.md) reports a confusion matrix for each baseline and the trained model. The [arm sweep](../arm/README.md) distinguishes reachable targets and singular positions. Both examples remain software-only and AI-assisted.
