@@ -1,23 +1,39 @@
-# HITSZ Robotics & AI Learning Repository
+# Robotics & AI · learning laboratory
 
-A public index for coursework notes and learning material related to Robotics & Artificial Intelligence Engineering at Harbin Institute of Technology, Shenzhen (HITSZ).
+**Muataz Yahya · Robotics & Artificial Intelligence Engineering · HITSZ**
 
-> **Status: Early-stage repository.** The repository is being organized; this README does not claim that code, laboratory results, or course solutions are already included.
+[中文](docs/zh.md) · [العربية](docs/ar.md) · [Portfolio](https://muatazy.github.io/) · [Study guide](docs/ownership.md)
 
-## Scope
+Four AI-assisted software prototypes for studying motion, feedback and sensing. The examples use simulated data. They are waiting for my own review and replication. No physical experiments, university assessments or restricted course files are included.
 
-As material is added, each entry will state its learning objective, prerequisites, source or course context where shareable, and how to reproduce any example. Only original or otherwise authorized-to-share material will be published. Private course files and restricted solutions will not be redistributed.
+| Question | Start here | Reproduce |
+| --- | --- | --- |
+| How do I move a point from the robot frame into the world? | [C++17 library](cpp/README.md) | CMake and CTest |
+| Where will two wheel speeds take the robot? | [Differential drive](drive/README.md) | Browser and Node |
+| What limits overshoot? | [Interactive PID lab](pid/README.md) | Browser and Node |
+| When does smoothing increase error? | [Python sensor lab](sensors/README.md) | Python and Matplotlib |
 
-## Planned organization
+## Run the demos
 
-```text
-notes/       concise study notes that are permitted to share
-exercises/   small original examples with run instructions
-labs/        documented experiments, once completed and approved for sharing
+Download the repository and open **web/index.html** locally. No server or packages are needed for the two interactive demos. Select Drive or PID. Use the arrow keys on any slider. Replay traces the response over simulated time, while the numbers summarize the entire run. Reset restores the selected model. The examples are independent of physical devices.
+
+![Differential drive demonstration](drive/demo.png)
+
+## Reproduce all checks
+
+Use Linux, Python 3.12 with venv, CMake 3.20+, Make, a C++17 compiler and Node 20+. From the repository root run
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r sensors/requirements.txt
+bash verify.sh
 ```
 
-These directories are a proposed organization; they will be created when there is reviewed content to put in them.
+The script builds and tests the library, runs both browser models under Node, compares the C++ CSV with the browser trajectory, checks Python dependencies and writes two sets of plots and CSVs under sensors/out. The [reproduction record](docs/results.md) describes the fixtures and their limits.
 
-## Author
+## Repository boundaries
 
-Muataz Yahya · Second-year Robotics & Artificial Intelligence Engineering student at HITSZ.
+This is a personal learning repository. Each directory describes its problem, assumptions, example, evidence and next experiment. The shared web code lives once in [web](web/index.html). The C++ and browser implementations are separate, so a shared fixture can catch integration mistakes. The moving-average lab stands alone. Future notes and exercises belong here only when I have permission to share them.
+
+Next I want to verify these models by hand and add one new regression test for each. Computer vision, arm kinematics, ROS 2 navigation, embedded control and circuit simulation are future study topics.
