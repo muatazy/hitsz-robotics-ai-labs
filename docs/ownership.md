@@ -29,3 +29,11 @@ Read [smooth](../sensors/lab.py). With values [1,3,5,9] and window 2, the runnin
 ## Record ownership
 
 For each project write a dated note with the initial prediction, command, output, one failed idea, one original code change and the new test. Keep the assistance disclosure when presenting these exercises. Mark an experiment personally reproduced only after you can rerun and debug it independently.
+
+## 5 · Visual inspection
+
+Follow a pixel crop through [feature extraction](../web/vision/camera.js) and [training](../vision/train.py). Compare a dim solid part with the recorded false alarm. Before modifying the feature locations, explain why a threshold chosen using the stress set would compromise its role as an independent evaluation. [Experiment and interview prompts](../vision/README.md)
+
+## 6 · Arm geometry
+
+Trace a target from the pointer to SI coordinates and into [the solver](../web/arm/kinematics.js). Predict the maximum and minimum radii. Show both elbow branches on paper, then design a joint-limit test. [Derivation and exercise](../arm/README.md)
