@@ -34,7 +34,7 @@ const degrees = angle=>angle*180/Math.PI;
 const label = angle=>degrees(angle).toFixed(1)+'°';
 let sign=1;
 for (const id of ['heading','hint','badge','reach','outside','reset']) el(id).textContent=words[id];
-for (const id of ['positive','negative']) el(id).setAttribute('aria-label',words[id]);
+for (const id of ['positive','negative']) el(id).setAttribute('aria-label',el(id).textContent+' · '+words[id]);
 el('controls').innerHTML=words.axes.map((name,i)=>
   '<label for="t'+i+'">'+name+'<output for="t'+i+'" id="v'+i+'"></output></label>'+
   '<input id="t'+i+'" type="range" min="-600" max="600" step="1">').join('');
