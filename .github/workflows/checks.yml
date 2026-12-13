@@ -1,0 +1,18 @@
+name: Verify robotics exercises
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and test numerical models
+        run: |
+          python3.12 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install -r sensors/requirements.txt
+          bash verify.sh
