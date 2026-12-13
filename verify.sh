@@ -9,6 +9,7 @@ python -m unittest discover -s vision
 python vision/train.py --check
 node tests/compare.js build/odometry
 cd sensors
+python generate.py --check
 python -m unittest discover -s tests
 python -m pip check
 python lab.py data/step.csv --out out/step

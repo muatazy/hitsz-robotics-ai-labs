@@ -25,6 +25,8 @@ test('constant-radius trajectories match independent circle equations', () => {
 test('quarter turn', () => {
   const p = end(drive(0, 2, 2, Math.PI / 2));
   near(p.x, 1); near(p.y, 1);
+  const mirror = end(drive(2, 0, 2, Math.PI / 2));
+  near(mirror.x, p.x); near(mirror.y, -p.y); near(mirror.yaw, -p.yaw);
 });
 test('near-straight case retains lateral motion', () => {
   const p = end(drive(1, 1+1e-11, .5, 1));

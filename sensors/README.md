@@ -21,6 +21,7 @@ Run from this directory on Linux with Python 3.12. The CSVs are included. Regene
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python generate.py --check
 python -m unittest discover -s tests
 python lab.py data/step.csv --window 5 --out out/step
 python lab.py data/wave.csv --window 5 --out out/wave

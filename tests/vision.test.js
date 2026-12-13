@@ -32,6 +32,10 @@ test('recorded failure is an actual wrong classification', () => {
   assert.ok(examples.length);
   for (const row of examples)
     assert.notEqual(predict(scene(row.seed,row.solid,...row.args),model).learned,row.solid);
+  const first = examples[0];
+  assert.equal(first.seed, 140001);
+  const [light, , glare] = first.args;
+  assert.equal(predict(scene(first.seed,first.solid,light,0,glare),model).learned, first.solid);
 });
 for (const [name,base] of [['test',130000],['stress',140000]]) {
   test('browser matches the Python confusion counts on '+name, () => {
